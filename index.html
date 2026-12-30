@@ -138,7 +138,7 @@ for(let i=0;i<380;i++){
 }
 
 // seven wishes, one inside each bright lantern
-const WISHES=["May your wishes come true."," May better days find you."," May your kindness come back to you.","May your hardwork finally bloom","May you stay healty, always","May you be kinder to yourself", "May you always feel loved"];
+const WISHES=["May you achieve your dreams.","May happiness find you.","May life treat you kindly.","May you always be loved.","May your days be brighter.","May you stay healthy, always.","May you love me even more."];
 const SLOTS=[[-.62,.45],[.58,.52],[-.05,.26],[.66,.06],[-.66,-.02],[.3,-.24],[-.34,-.34]];
 // 3D wish lanterns
 function wishFace(text){
@@ -347,6 +347,52 @@ function frame(now){
   renderer.render(scene,cam);
 }
 requestAnimationFrame(frame);
+</script>
+<!-- SURAT 3 HALAMAN: tempel semua ini tepat di atas </body> -->
+<style>
+#letter>.pg{animation:none}
+.pg>*{animation:in 1s both}
+.pg>:nth-child(2){animation-delay:.5s}.pg>:nth-child(3){animation-delay:1s}.pg>:nth-child(4){animation-delay:1.4s}
+#letter .sign{text-align:right;font-size:19px}
+#letter.love{width:min(440px,100%,80vh);max-height:100%;padding:0;background:none!important;outline:0;box-shadow:none;overflow:visible}
+#letter.love::before,#letter.love::after{display:none}
+.heart{container-type:inline-size;aspect-ratio:100/92;filter:drop-shadow(0 0 30px #ffb45a88);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 92' preserveAspectRatio='none'%3E%3Cpath fill='%23f8e9c4' d='M50 91C22 73 0 55 0 29C0 12 12 1 28 1C39 1 47 7 50 15C53 7 61 1 72 1C88 1 100 12 100 29C100 55 78 73 50 91Z'/%3E%3Cpath fill='none' stroke='%23a9782f' stroke-width='.4' d='M50 87C24 70 3 53 3 29C3 14 14 4 28 4C40 4 48 11 50 20C52 11 60 4 72 4C86 4 97 14 97 29C97 53 76 70 50 87Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.heart p{margin:0 auto;width:74%;font-size:4.4cqw;line-height:1.4}
+.heart p:first-child{padding-top:21cqw}
+#letter .heart p.sign{width:64%;margin-top:3cqw;text-align:center;font-size:4.4cqw}
+#letter.love button{margin-top:14px}
+</style>
+<script>
+addEventListener("DOMContentLoaded",()=>{
+const el=id=>document.getElementById(id);
+const bunyi=()=>{if(typeof rustle==="function")rustle()};
+el("letter").innerHTML=`
+<div class="pg">
+<p id="dear">To my certified listener</p>
+<p>makasih ya udah ada. gua sayang banget sama lu nopal,gatau dah gua gabisa lagi buat ngungkapin nya gua bener bener sesayang itu sm lu. mungkin dari sisi lu, lu liatnya gua selalu yg tengil jahat selalu jail kalo lu ngerasa apa gitu, sorry ya actually that's my way of showing my love,gua ga selalu bilang krn gua gengsi bingit🤣✌🏻. jujur aja pas lu mulai sibuk buat persiapan tka trs kita waktu nya jadi dikit,gua jadi sering kepikiran keadaan lu,gua doain lu selalu pal,gua mungkin ga selalu ada buat nemenin lu secara langsung, tapi percaya dah di setiap hal yang lagi lu perjuangin, selalu ada doa gua yang nyertain lu. apalagi pas tau lu masuk rs,gua sedih banget. maaf ya pas lu sakit gua gabisa ada di samping lu.</p>
+<p><button class="next">Next</button></p>
+</div>
+<div class="pg" hidden>
+<p>tapi serius gua ampe nangis jir wkwk,gua gatau gua khawatir banget lu disana gimana,gua tau kedepannya mungkin kesibukan kita bakal beda dan gua tau nantinya waktu kita buat ngobrol ga bakal sebanyak dulu,gua mungkin ga selalu tau apa yang lagi lu rasain atau seberat apa hari hari lu disana, tapi gua harap lu selalu inget buat jaga diri lu sendiri,and please don't ever think that you have to make time for me when you're already dealing with so much. i understand, naufal. i really do. gua cuma pengen lu baik baik aja, itu aja.</p>
+<p><button class="next">Next</button></p>
+</div>
+<div class="pg" hidden>
+<div class="heart">
+<p>sorry ya kalo kadang cara gua buat nunjukin kalo gua sayang lu salah.. maaf kadang gua nge respon lu nya atau bahasa gua terlalu kasar. tapi beneran i didn't mean to😅 aslinya gua sayang lu banget kok,oke ily.</p>
+<p class="sign">Lovingly,<br><a href="https://t.me/honeyblurr" target="_blank" rel="noopener" style="color:inherit">@honeyblurr</a></p>
+</div>
+<p><button id="again">Watch it again</button></p>
+</div>`;
+{
+  const pages=[...el("letter").querySelectorAll(".pg")];
+  pages.forEach((pg,i)=>{
+    const b=pg.querySelector(".next");
+    if(b)b.onclick=()=>{pg.hidden=true;pages[i+1].hidden=false;el("letter").classList.toggle("love",i+1===2);el("letter").scrollTop=0;bunyi()};
+  });
+  el("again").onclick=()=>location.reload();
+  el("env").onclick=()=>{el("env").hidden=true;el("letter").hidden=false;bunyi();if(typeof chime==="function")chime()};
+}
+});
 </script>
 </body>
 </html>
